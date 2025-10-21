@@ -1,3 +1,5 @@
+package _schoolproject.page;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -9,15 +11,18 @@ public class userManager {
 
     public static void loadUsersFromFile() {
         try {
-            File file = new File("src/resources/users.txt");
+            File file = new File("staff.txt");
             Scanner scanner = new Scanner(file);
+
+            staff.clear(); // Prevent duplicate users from being added
+
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] parts = line.split(" ");  // Split the line into username and password
+                String[] parts = line.split(" ");
                 if (parts.length == 2) {
                     String username = parts[0];
                     String password = parts[1];
-                    staff.add(new Staff(username, password)); // Add user to the ArrayList
+                    staff.add(new Staff(username, password)); // Add user to list
                 }
             }
             scanner.close();
@@ -27,13 +32,30 @@ public class userManager {
         }
     }
 
+
     // Check if the entered username and password match any user in the list
     public static boolean validateCredentials(String username, String password) {
+        if (username == null || username.trim().isEmpty() ||
+                password == null || password.trim().isEmpty()) {
+            throw new IllegalArgumentException("Username and password cannot be empty.");
+        }
+
+        if (staff == null) {
+            throw new IllegalStateException("Staff list is not initialized.");
+        }
+
         for (Staff s : staff) {
-            if (s.valid(username, password)) {
-                return true; // Valid credentials
+            try {
+                if (s.getUsername().equals(username)&&s.getPassword().equals(password)) {
+                    return true; // Valid credentials
+                }
+            } catch (IllegalArgumentException e) {
+                System.err.println("Invalid data in staff validation: " + e.getMessage());
+                System.out.println("bla bla");// Log but continue
             }
         }
-        return false; // Invalid credentials
+
+        return false; // No valid credentials found
     }
 }
+

@@ -1,3 +1,5 @@
+package _schoolproject.page;
+
 public class Staff {
     private String username;
     private String password;
@@ -14,6 +16,9 @@ public class Staff {
 
     public String getPassword() {
         return password;
+    }
+    public String toString(){
+        return getUsername()+" "+getPassword();
     }
 
     public boolean valid(String enterUsername, String enterPassword){
